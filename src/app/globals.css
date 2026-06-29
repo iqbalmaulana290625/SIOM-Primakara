@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f4f6f9;
+  --foreground: #1e293b;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --glow-color: rgba(30, 41, 59, 0.03);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-border: var(--color-card-border);
+  
+  /* Organisasi & Event Accent Colors - Terang */
+  --color-level3: #7c3aed;       /* Violet */
+  --color-level2: #059669;       /* Emerald */
+  --color-level1: #e11d48;       /* Rose */
+  --color-general: #d97706;      /* Amber */
+  
+  --color-activity: #0891b2;     /* Cyan */
+  --color-committee: #db2777;    /* Pink */
+  
+  /* Brand/Theme Accents */
+  --color-brand-primary: #1e3a8a;   /* Navy Blue */
+  --color-brand-secondary: #0f766e; /* Teal */
+  --color-navy-header: #0b1d37;     /* Topbar Navy Blue */
+  --color-dark-bg: #f8fafc;
+  --color-dark-surface: #ffffff;
+  --color-dark-border: #e2e8f0;
+}
+
+/* Base styles override */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Card minimalis bertema portal */
+.glass-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+}
+
+.glass-panel-hover {
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel-hover:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06), 0 2px 10px -1px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s infinite ease-in-out;
+}
+
+/* Custom active classes */
+.active-tab-level3 {
+  border-color: #7c3aed;
+  background: rgba(124, 58, 237, 0.06);
+  color: #6d28d9;
+}
+
+.active-tab-level2 {
+  border-color: #059669;
+  background: rgba(5, 150, 105, 0.06);
+  color: #047857;
+}
+
+.active-tab-level1 {
+  border-color: #e11d48;
+  background: rgba(225, 29, 72, 0.06);
+  color: #be123c;
+}
+
+.active-tab-general {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.06);
+  color: #b45309;
+}
